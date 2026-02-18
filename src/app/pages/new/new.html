@@ -1,0 +1,45 @@
+<a routerLink="/home">← Volver</a>
+
+<h2>Nueva serie</h2>
+
+<form [formGroup]="form" (ngSubmit)="save()">
+  <div>
+    <label>Título</label>
+    <input type="text" formControlName="title" />
+    @if (title.invalid && title.touched) {
+      @if (title.errors?.['required']) {
+        <small>El título es obligatorio</small>
+      }
+      @if (title.errors?.['minlength']) {
+        <small>Mínimo 3 caracteres</small>
+      }
+    }
+  </div>
+
+  <div>
+    <label>Canal</label>
+    <input type="text" formControlName="channel" />
+    @if (channel.invalid && channel.touched) {
+      <small>El canal es obligatorio</small>
+    }
+  </div>
+
+  <div>
+    <label>Rating (0 a 10)</label>
+    <input type="number" formControlName="rating" />
+    @if (rating.invalid && rating.touched) {
+      @if (rating.errors?.['required']) {
+        <small>El rating es obligatorio</small>
+      }
+      @if (rating.errors?.['min'] || rating.errors?.['max']) {
+        <small>Debe estar entre 0 y 10</small>
+      }
+    }
+  </div>
+
+  <button type="submit" [disabled]="form.invalid">Crear</button>
+</form>
+
+@if (createdId !== null) {
+  <p><b>Serie creada con id:</b> {{ createdId }}</p>
+}

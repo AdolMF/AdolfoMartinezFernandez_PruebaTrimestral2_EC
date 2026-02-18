@@ -1,0 +1,13 @@
+<h2>Listado de series</h2>
+
+<ul>
+  @for (s of series$ | async; track s.id) {
+    <li>
+      <b>{{ s.title }}</b>
+      <div>Canal: {{ s.channel }}</div>
+      <div>Rating: {{ s.rating }}</div>
+    </li>
+  } @empty {
+    <li>No hay series para mostrar.</li>
+  }
+</ul>
